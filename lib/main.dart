@@ -15,6 +15,9 @@ class MainApp extends StatelessWidget {
       theme: appleTheme(),
       home: const LoginScreen(),
       debugShowCheckedModeBanner: false,
+      routes: {
+        '/registration': (context) => const RegistrationScreen(),
+      },
     );
   }
 }
@@ -71,7 +74,7 @@ class LoginScreen extends StatelessWidget {
               // Continue with Apple-style pill button
               buildPrimaryPill(
                 onPressed: () {
-                  // TODO: Navigate to registration
+                  Navigator.of(context).pushNamed('/registration');
                 },
                 child: const Text('Registrati'),
               ),
@@ -152,6 +155,293 @@ class LoginScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+// --- Registration Screen ---
+
+class RegistrationScreen extends StatelessWidget {
+  const RegistrationScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Text controllers for form fields
+    final nameController = TextEditingController();
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
+    // Sport and role selections
+    String? selectedSport;
+    String? selectedRole;
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: surfaceBlack,
+        foregroundColor: Colors.white,
+        title: const Text('Registrati'),
+        automaticallyImplyLeading: false,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(spacingXl),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // App logo/brand area (smaller than login)
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(spacingMd),
+              color: canvasParchment,
+              child: const Icon(
+                Icons.sports,
+                size: 60,
+                color: primary,
+              ),
+            ),
+            const SizedBox(height: spacingXXl),
+
+            // Title
+            Text(
+              'Crea il tuo account',
+              style: Theme.of(context).textTheme.displayMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: spacingSm),
+
+            // Subtitle
+            Text(
+              'Unisciti alla community del recruiting tecnico sportivo',
+              style: Theme.of(context).textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Name field
+            Text(
+              'Nome completo',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            Container(
+              decoration: BoxDecoration(
+                color: canvas,
+                borderRadius: BorderRadius.circular(roundedPill),
+                border: Border.all(color: dividerSoft),
+              ),
+              child: TextField(
+                controller: nameController,
+                decoration: const InputDecoration(
+                  hintText: 'Mario Rossi',
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Email field
+            Text(
+              'Email',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            Container(
+              decoration: BoxDecoration(
+                color: canvas,
+                borderRadius: BorderRadius.circular(roundedPill),
+                border: Border.all(color: dividerSoft),
+              ),
+              child: TextField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  hintText: 'mario.rossi@example.com',
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Password field
+            Text(
+              'Password',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            Container(
+              decoration: BoxDecoration(
+                color: canvas,
+                borderRadius: BorderRadius.circular(roundedPill),
+                border: Border.all(color: dividerSoft),
+              ),
+              child: TextField(
+                controller: passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  hintText: 'Inserisci una password',
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Sport selection
+            Text(
+              'Sport principale',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            // Sport pills
+            Wrap(
+              spacing: spacingSm,
+              children: [
+                _buildSportPill(context, 'Calcio', Icons.sports_soccer, selectedSport, Colors.blue, (val) => selectedSport = val),
+                _buildSportPill(context, 'Basket', Icons.sports_basketball, selectedSport, Colors.orange, (val) => selectedSport = val),
+                _buildSportPill(context, 'Volley', Icons.sports_volleyball, selectedSport, Colors.green, (val) => selectedSport = val),
+                _buildSportPill(context, 'Tennis', Icons.sports_tennis, selectedSport, Colors.purple, (val) => selectedSport = val),
+              ],
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Role selection
+            Text(
+              'Il tuo ruolo',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            // Role pills
+            Wrap(
+              spacing: spacingSm,
+              children: [
+                _buildRolePill(context, 'Giocatore', Icons.person, selectedRole, Colors.green, (val) => selectedRole = val),
+                _buildRolePill(context, 'Operatore', Icons.business, selectedRole, Colors.blue, (val) => selectedRole = val),
+              ],
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Terms and conditions
+            Row(
+              children: [
+                Checkbox(
+                  value: true, // TODO: track actual state
+                  activeColor: primary,
+                  onChanged: (_) {},
+                ),
+                Expanded(
+                  child: Text(
+                    'Accetto i termini e le condizioni',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Register button
+            buildPrimaryPill(
+              onPressed: () {
+                // TODO: Validate and register
+                if (nameController.text.isNotEmpty &&
+                    emailController.text.isNotEmpty &&
+                    passwordController.text.isNotEmpty &&
+                    selectedSport != null &&
+                    selectedRole != null) {
+                  // Navigate to profile or home
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                  );
+                }
+              },
+              child: const Text('Registrati'),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Login link
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Hai già un account?',
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                const SizedBox(width: spacingXs),
+                buildDarkUtility(
+                  onPressed: () {
+                    // Navigate back to login
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(builder: (_) => const LoginScreen()),
+                    );
+                  },
+                  child: const Text('Login'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSportPill(
+    BuildContext context,
+    String label,
+    IconData icon,
+    String? selectedValue,
+    Color color,
+    void Function(String?) onChanged,
+  ) {
+    final isSelected = selectedValue == label;
+    return FilterChip(
+      selected: isSelected,
+      selectedColor: color.withOpacity(0.1),
+      backgroundColor: canvas,
+      padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: isSelected ? color : inkMuted80),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: isSelected ? color : ink,
+                ),
+          ),
+        ],
+      ),
+      onSelected: (selected) => onChanged(selected ? label : null),
+    );
+  }
+
+  Widget _buildRolePill(
+    BuildContext context,
+    String label,
+    IconData icon,
+    String? selectedValue,
+    Color color,
+    void Function(String?) onChanged,
+  ) {
+    final isSelected = selectedValue == label;
+    return FilterChip(
+      selected: isSelected,
+      selectedColor: color.withOpacity(0.1),
+      backgroundColor: canvas,
+      padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: isSelected ? color : inkMuted80),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: isSelected ? color : ink,
+                ),
+          ),
+        ],
+      ),
+      onSelected: (selected) => onChanged(selected ? label : null),
     );
   }
 }

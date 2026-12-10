@@ -91,7 +91,7 @@ ElevatedButton buildPrimaryPill({
     style: ElevatedButton.styleFrom(
       backgroundColor: primary,
       foregroundColor: Colors.white,
-      minimumSize: const Size(double.infinity, 44),
+      minimumSize: const Size(44, 44),
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 11),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(roundedPill),
@@ -111,7 +111,7 @@ OutlinedButton buildSecondaryPill({
     onPressed: onPressed,
     style: OutlinedButton.styleFrom(
       foregroundColor: primary,
-      minimumSize: const Size(double.infinity, 44),
+      minimumSize: const Size(44, 44),
       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 11),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(roundedPill),
@@ -133,7 +133,7 @@ OutlinedButton buildPearlCapsule({
     style: OutlinedButton.styleFrom(
       foregroundColor: inkMuted80,
       backgroundColor: surfacePearl,
-      minimumSize: const Size(double.infinity, 36),
+      minimumSize: const Size(36, 36),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(roundedMd),
@@ -154,7 +154,7 @@ OutlinedButton buildDarkUtility({
     onPressed: onPressed,
     style: OutlinedButton.styleFrom(
       foregroundColor: bodyOnDark,
-      minimumSize: const Size(double.infinity, 40),
+      minimumSize: const Size(40, 40),
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(roundedSm),
