@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'theme.dart';
 
 void main() {
   runApp(const MainApp());
@@ -9,8 +10,396 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MaterialApp(
+      title: 'MatchApp',
+      theme: appleTheme(),
+      home: const LoginScreen(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+// --- Login / Registration Screen ---
+
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: surfaceBlack,
+        foregroundColor: Colors.white,
+        title: const Text('MatchApp'),
+        automaticallyImplyLeading: false,
+      ),
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.all(spacingXl),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // App logo/brand area
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(spacingXXl),
+                color: canvasParchment,
+                child: const Icon(
+                  Icons.sports,
+                  size: 80,
+                  color: primary,
+                ),
+              ),
+              const SizedBox(height: spacingXXl),
+
+              // Title
+              Text(
+                'Trova il tuo team',
+                style: Theme.of(context).textTheme.displayMedium,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: spacingSm),
+
+              // Subtitle
+              Text(
+                'Unisciti alla community del recruiting tecnico sportivo',
+                style: Theme.of(context).textTheme.bodyLarge,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: spacingLg),
+
+              // Continue with Apple-style pill button
+              buildPrimaryPill(
+                onPressed: () {
+                  // TODO: Navigate to registration
+                },
+                child: const Text('Registrati'),
+              ),
+              const SizedBox(height: spacingSm),
+
+              // Secondary option
+              buildSecondaryPill(
+                onPressed: () {
+                  // TODO: Navigate to login
+                },
+                child: const Text('Login'),
+              ),
+              const SizedBox(height: spacingLg),
+
+              // Divider
+              Row(
+                children: [
+                  Expanded(
+                    child: Divider(color: dividerSoft, thickness: 1),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: spacingSm),
+                    child: Text(
+                      'oppure',
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                  Expanded(
+                    child: Divider(color: dividerSoft, thickness: 1),
+                  ),
+                ],
+              ),
+              const SizedBox(height: spacingLg),
+
+              // Social auth buttons (pearl capsules)
+              buildPearlCapsule(
+                onPressed: () {
+                  // TODO: Continue with Google
+                },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.share, size: 20, color: inkMuted80),
+                    SizedBox(width: 8),
+                    Text('Continua con Google'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: spacingSm),
+              buildPearlCapsule(
+                onPressed: () {
+                  // TODO: Continue with Apple
+                },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.apple, size: 20, color: inkMuted80),
+                    SizedBox(width: 8),
+                    Text('Continua con Apple'),
+                  ],
+                ),
+              ),
+              const Spacer(),
+
+              // Footer links
+              Text(
+                'Già un membro?',
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+              const SizedBox(height: spacingXs),
+              buildDarkUtility(
+                onPressed: () {
+                  // TODO: Navigate to login
+                },
+                child: const Text('Login'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --- User Profile Screen ---
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: surfaceBlack,
+        foregroundColor: Colors.white,
+        title: const Text('Il mio profilo'),
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(spacingLg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Profile header - product tile light style
+            productTileLight(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Profile photo with circular border
+                  Container(
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      color: surfacePearl,
+                      shape: BoxShape.circle,
+                      image: const DecorationImage(
+                        fit: BoxFit.cover,
+                        image: NetworkImage(
+                          'https://picsum.photos/seed/profile/200/200',
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: spacingLg),
+
+                  // Name
+                  Text(
+                    'Mario Rossi',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: spacingXs),
+
+                  // Role
+                  Text(
+                    'Centrocampista',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: inkMuted80,
+                        ),
+                  ),
+                  const SizedBox(height: spacingXs),
+
+                  // Team/Position
+                  Text(
+                    'USD Calcio - Divisione Dilettanti',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: inkMuted80,
+                        ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: spacingXXl),
+
+            // Profile sections
+            _buildProfileSection(
+              context,
+              'Dati anagrafici',
+              [
+                _buildInfoRow(context, 'Nome completo', 'Mario Rossi'),
+                _buildInfoRow(context, 'Data nascita', '28/03/1995'),
+                _buildInfoRow(context, 'Luogo nascita', 'Roma, Italia'),
+              ],
+            ),
+            const SizedBox(height: spacingXXl),
+
+            _buildProfileSection(
+              context,
+              'Dati sportivi',
+              [
+                _buildInfoRow(context, 'Ruolo', 'Centrocampista'),
+                _buildInfoRow(context, 'Squadra', 'USD Calcio'),
+                _buildInfoRow(context, 'Anni esperienza', '8'),
+              ],
+            ),
+            const SizedBox(height: spacingXXl),
+
+            _buildProfileSection(
+              context,
+              'Certificazioni',
+              [
+                _buildInfoRow(context, 'Attestato Basi', 'In corso'),
+                _buildInfoRow(context, 'Cert. Primo Soccorso', '2024'),
+                _buildInfoRow(context, 'Licenza Allenatore', 'Base'),
+              ],
+            ),
+            const SizedBox(height: spacingXXl),
+
+            // Action buttons
+            Row(
+              children: [
+                Expanded(
+                  child: buildDarkUtility(
+                    onPressed: () {
+                      // TODO: Edit profile
+                    },
+                    child: const Text('Modifica'),
+                  ),
+                ),
+                const SizedBox(width: spacingSm),
+                Expanded(
+                  child: buildPrimaryPill(
+                    onPressed: () {
+                      // TODO: Delete account
+                    },
+                    child: const Text('Rimuovi account'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: spacingLg),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileSection(
+    BuildContext context,
+    String title,
+    List<Widget> rows,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: Theme.of(context).textTheme.labelLarge,
+        ),
+        const SizedBox(height: spacingSm),
+        ...rows,
+      ],
+    );
+  }
+
+  Widget _buildInfoRow(
+    BuildContext context,
+    String label,
+    String value,
+  ) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: spacingXs),
+      child: Row(
+        children: [
+          Text(
+            '$label: ',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: ink,
+                  ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// --- Job Offers Screen ---
+
+class OffersScreen extends StatelessWidget {
+  const OffersScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: surfaceBlack,
+        foregroundColor: Colors.white,
+        title: const Text('Offerte di lavoro'),
+      ),
+      body: GridView.builder(
+        padding: EdgeInsets.all(spacingSm),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: spacingLg,
+          mainAxisSpacing: spacingSection,
+          childAspectRatio: 0.85,
+        ),
+        itemCount: 6,
+        itemBuilder: (context, index) => productTileLight(
+          child: Card(
+            color: canvas,
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: Padding(
+              padding: EdgeInsets.all(spacingLg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Product image placeholder
+                  Container(
+                    height: 100,
+                    width: double.infinity,
+                    color: surfaceTile2,
+                    margin: EdgeInsets.only(bottom: spacingLg),
+                  ),
+
+                  // Product name
+                  Text(
+                    'Offerta calcio',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const Spacer(),
+
+                  // Tagline/description
+                  Text(
+                    'Position: Midfielder',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: spacingXs),
+
+                  // CTA button
+                  buildSecondaryPill(
+                    onPressed: () {
+                      // TODO: View offer details
+                    },
+                    child: const Text('Visualizza'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
