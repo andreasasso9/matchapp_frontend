@@ -7,22 +7,26 @@ import 'package:material_ui/material_ui.dart';
 const Color primary = Color(0xFF0066CC);       // Action Blue
 const Color primaryFocus = Color(0xFF0071E3);   // Focus Blue
 const Color primaryOnDark = Color(0xFF2997FF);  // Sky Link Blue
+const Color accentBlue = Color(0xFF0066CC);     // Accent Blue (same as primary)
+const Color errorDestructive = Color(0xFFFF3B30); // Error/Alert Red
 const Color ink = Color(0xFF1D1D1F);            // Near-Black Ink
 const Color body = Color(0xFF1D1D1F);           // Body (same as ink on light)
 const Color bodyOnDark = Color(0xFFFFFFFF);     // Body on dark
 const Color bodyMuted = Color(0xFFCCCCCC);      // Body Muted
 const Color inkMuted80 = Color(0xFF333333);     // Ink Muted 80
+const Color inkMuted40 = Color(0xFF808080);     // Ink Muted 40
 const Color inkMuted48 = Color(0xFF7A7A7A);     // Ink Muted 48
 const Color dividerSoft = Color(0xFFF0F0F0);    // Divider Soft
 const Color hairline = Color(0xFFE0E0E0);       // Hairline
 const Color canvas = Color(0xFFFFFFFF);         // Pure White
 const Color canvasParchment = Color(0xFFF5F5F7); // Parchment
-const Color surfacePearl = Color(0xFFFafafc);   // Pearl Button
+const Color surfacePearl = Color(0xFFF2F2F7);   // Pearl Button
 const Color surfaceTile1 = Color(0xFF272729);   // Near-Black Tile 1
 const Color surfaceTile2 = Color(0xFF2A2A2C);   // Near-Black Tile 2
 const Color surfaceTile3 = Color(0xFF252527);   // Near-Black Tile 3
 const Color surfaceBlack = Color(0xFF000000);   // Pure Black
 const Color surfaceChipTranslucent = Color(0xFFD2D2D7); // Translucent Chip Gray
+const double roundedSection = 16;
 
 
 // Spacing values (base unit: 8px) - using doubles, not EdgeInsets
@@ -188,6 +192,22 @@ Container productTileDark({
 }) {
   return Container(
     color: surfaceTile1,
+    padding: EdgeInsets.all(spacingSection),
+    child: GestureDetector(
+      onTap: onTap ?? () {},
+      child: child,
+    ),
+  );
+}
+
+// Product tile with dark mode support
+Container productTile({
+  required bool isDark,
+  required Widget child,
+  VoidCallback? onTap,
+}) {
+  return Container(
+    color: isDark ? surfaceTile1 : canvas,
     padding: EdgeInsets.all(spacingSection),
     child: GestureDetector(
       onTap: onTap ?? () {},

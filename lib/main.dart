@@ -13,7 +13,7 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       title: 'MatchApp',
       theme: appleTheme(),
-      home: const LoginScreen(),
+      home: const OpeningScreen(),
       debugShowCheckedModeBanner: false,
       routes: {
         '/registration': (context) => const RegistrationScreen(),
@@ -22,10 +22,10 @@ class MainApp extends StatelessWidget {
   }
 }
 
-// --- Login / Registration Screen ---
+// --- Opening Screen (custom, no FlutterLogin) ---
 
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+class OpeningScreen extends StatelessWidget {
+  const OpeningScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +71,7 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: spacingLg),
 
-              // Continue with Apple-style pill button
+              // Primary pill: Registrati
               buildPrimaryPill(
                 onPressed: () {
                   Navigator.of(context).pushNamed('/registration');
@@ -80,10 +80,12 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: spacingSm),
 
-              // Secondary option
+              // Secondary pill: Login
               buildSecondaryPill(
                 onPressed: () {
-                  // TODO: Navigate to login
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const LoginFormScreen()),
+                  );
                 },
                 child: const Text('Login'),
               ),
@@ -147,12 +149,130 @@ class LoginScreen extends StatelessWidget {
               const SizedBox(height: spacingXs),
               buildDarkUtility(
                 onPressed: () {
-                  // TODO: Navigate to login
+                  // Already on opening/login screen
                 },
                 child: const Text('Login'),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+// --- Login Form Screen (custom, no FlutterLogin) ---
+
+class LoginFormScreen extends StatelessWidget {
+  const LoginFormScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: surfaceBlack,
+        foregroundColor: Colors.white,
+        title: const Text('Login'),
+        automaticallyImplyLeading: false,
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(spacingXl),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'Benvenuto indietro',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Email field
+            Text(
+              'Email',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            Container(
+              decoration: BoxDecoration(
+                color: canvas,
+                borderRadius: BorderRadius.circular(roundedPill),
+                border: Border.all(color: dividerSoft),
+              ),
+              child: TextField(
+                controller: emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  hintText: 'mario.rossi@example.com',
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Password field
+            Text(
+              'Password',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: spacingXs),
+            Container(
+              decoration: BoxDecoration(
+                color: canvas,
+                borderRadius: BorderRadius.circular(roundedPill),
+                border: Border.all(color: dividerSoft),
+              ),
+              child: TextField(
+                controller: passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  hintText: 'Inserisci la tua password',
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Login button (primary pill)
+            buildPrimaryPill(
+              onPressed: () {
+                // TODO: Validate credentials and navigate to profile
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                );
+              },
+              child: const Text('Accedi'),
+            ),
+            const SizedBox(height: spacingLg),
+
+            // Register link
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Non hai un account?',
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                const SizedBox(width: spacingXs),
+                buildDarkUtility(
+                  onPressed: () {
+                    Navigator.of(context).pushNamed('/registration');
+                  },
+                  child: const Text('Registrati'),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -166,11 +286,9 @@ class RegistrationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Text controllers for form fields
     final nameController = TextEditingController();
     final emailController = TextEditingController();
     final passwordController = TextEditingController();
-    // Sport and role selections
     String? selectedSport;
     String? selectedRole;
 
@@ -186,7 +304,6 @@ class RegistrationScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // App logo/brand area (smaller than login)
             Container(
               width: double.infinity,
               padding: EdgeInsets.all(spacingMd),
@@ -198,16 +315,12 @@ class RegistrationScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: spacingXXl),
-
-            // Title
             Text(
               'Crea il tuo account',
               style: Theme.of(context).textTheme.displayMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: spacingSm),
-
-            // Subtitle
             Text(
               'Unisciti alla community del recruiting tecnico sportivo',
               style: Theme.of(context).textTheme.bodyLarge,
@@ -292,7 +405,6 @@ class RegistrationScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.labelLarge,
             ),
             const SizedBox(height: spacingXs),
-            // Sport pills
             Wrap(
               spacing: spacingSm,
               children: [
@@ -310,7 +422,6 @@ class RegistrationScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.labelLarge,
             ),
             const SizedBox(height: spacingXs),
-            // Role pills
             Wrap(
               spacing: spacingSm,
               children: [
@@ -324,7 +435,7 @@ class RegistrationScreen extends StatelessWidget {
             Row(
               children: [
                 Checkbox(
-                  value: true, // TODO: track actual state
+                  value: true,
                   activeColor: primary,
                   onChanged: (_) {},
                 ),
@@ -341,13 +452,11 @@ class RegistrationScreen extends StatelessWidget {
             // Register button
             buildPrimaryPill(
               onPressed: () {
-                // TODO: Validate and register
                 if (nameController.text.isNotEmpty &&
                     emailController.text.isNotEmpty &&
                     passwordController.text.isNotEmpty &&
                     selectedSport != null &&
                     selectedRole != null) {
-                  // Navigate to profile or home
                   Navigator.of(context).pushReplacement(
                     MaterialPageRoute(builder: (_) => const ProfileScreen()),
                   );
@@ -368,10 +477,7 @@ class RegistrationScreen extends StatelessWidget {
                 const SizedBox(width: spacingXs),
                 buildDarkUtility(
                   onPressed: () {
-                    // Navigate back to login
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(builder: (_) => const LoginScreen()),
-                    );
+                    Navigator.of(context).pop();
                   },
                   child: const Text('Login'),
                 ),
@@ -394,7 +500,7 @@ class RegistrationScreen extends StatelessWidget {
     final isSelected = selectedValue == label;
     return FilterChip(
       selected: isSelected,
-      selectedColor: color.withOpacity(0.1),
+      selectedColor: color.withValues(alpha: 0.1),
       backgroundColor: canvas,
       padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
       label: Row(
@@ -425,7 +531,7 @@ class RegistrationScreen extends StatelessWidget {
     final isSelected = selectedValue == label;
     return FilterChip(
       selected: isSelected,
-      selectedColor: color.withOpacity(0.1),
+      selectedColor: color.withValues(alpha: 0.1),
       backgroundColor: canvas,
       padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
       label: Row(
@@ -464,12 +570,10 @@ class ProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Profile header - product tile light style
             productTileLight(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Profile photo with circular border
                   Container(
                     width: 120,
                     height: 120,
@@ -485,15 +589,11 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: spacingLg),
-
-                  // Name
                   Text(
                     'Mario Rossi',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: spacingXs),
-
-                  // Role
                   Text(
                     'Centrocampista',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -501,8 +601,6 @@ class ProfileScreen extends StatelessWidget {
                         ),
                   ),
                   const SizedBox(height: spacingXs),
-
-                  // Team/Position
                   Text(
                     'USD Calcio - Divisione Dilettanti',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -513,8 +611,6 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: spacingXXl),
-
-            // Profile sections
             _buildProfileSection(
               context,
               'Dati anagrafici',
@@ -525,7 +621,6 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: spacingXXl),
-
             _buildProfileSection(
               context,
               'Dati sportivi',
@@ -536,7 +631,6 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: spacingXXl),
-
             _buildProfileSection(
               context,
               'Certificazioni',
@@ -547,8 +641,6 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: spacingXXl),
-
-            // Action buttons
             Row(
               children: [
                 Expanded(
@@ -585,10 +677,7 @@ class ProfileScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
+        Text(title, style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: spacingSm),
         ...rows,
       ],
@@ -644,51 +733,48 @@ class OffersScreen extends StatelessWidget {
           childAspectRatio: 0.85,
         ),
         itemCount: 6,
-        itemBuilder: (context, index) => productTileLight(
-          child: Card(
-            color: canvas,
-            margin: EdgeInsets.zero,
-            clipBehavior: Clip.antiAlias,
-            child: Padding(
-              padding: EdgeInsets.all(spacingLg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Product image placeholder
-                  Container(
-                    height: 100,
-                    width: double.infinity,
-                    color: surfaceTile2,
-                    margin: EdgeInsets.only(bottom: spacingLg),
-                  ),
-
-                  // Product name
-                  Text(
-                    'Offerta calcio',
-                    style: Theme.of(context).textTheme.titleMedium,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const Spacer(),
-
-                  // Tagline/description
-                  Text(
-                    'Position: Midfielder',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: spacingXs),
-
-                  // CTA button
-                  buildSecondaryPill(
-                    onPressed: () {
-                      // TODO: View offer details
-                    },
-                    child: const Text('Visualizza'),
-                  ),
-                ],
+        itemBuilder: (context, index) {
+          final isDark = index % 2 == 1;
+          return productTile(
+            isDark: isDark,
+            child: Card(
+              color: isDark ? surfaceTile2 : canvas,
+              margin: EdgeInsets.zero,
+              clipBehavior: Clip.antiAlias,
+              child: Padding(
+                padding: EdgeInsets.all(spacingLg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      height: 100,
+                      width: double.infinity,
+                      color: isDark ? surfaceTile1 : surfaceTile2,
+                      margin: EdgeInsets.only(bottom: spacingLg),
+                    ),
+                    Text(
+                      'Offerta calcio',
+                      style: Theme.of(context).textTheme.titleMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const Spacer(),
+                    Text(
+                      'Position: Midfielder',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: spacingXs),
+                    buildSecondaryPill(
+                      onPressed: () {
+                        // TODO: View offer details
+                      },
+                      child: const Text('Visualizza'),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
