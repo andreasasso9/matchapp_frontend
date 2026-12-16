@@ -246,9 +246,14 @@ class LoginFormScreen extends StatelessWidget {
             // Login button (primary pill)
             buildPrimaryPill(
               onPressed: () {
-                // TODO: Validate credentials and navigate to profile
+                final user = UserModel(
+                  name: 'Mario Rossi',
+                  email: emailController.text,
+                  sport: 'Calcio',
+                  role: 'Giocatore',
+                );
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                  MaterialPageRoute(builder: (_) => HomeScreen(user: user)),
                 );
               },
               child: const Text('Accedi'),
@@ -281,17 +286,22 @@ class LoginFormScreen extends StatelessWidget {
 
 // --- Registration Screen ---
 
-class RegistrationScreen extends StatelessWidget {
+class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final nameController = TextEditingController();
-    final emailController = TextEditingController();
-    final passwordController = TextEditingController();
-    String? selectedSport;
-    String? selectedRole;
+  State<RegistrationScreen> createState() => _RegistrationScreenState();
+}
 
+class _RegistrationScreenState extends State<RegistrationScreen> {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  String? selectedSport;
+  String? selectedRole;
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: surfaceBlack,
@@ -408,10 +418,10 @@ class RegistrationScreen extends StatelessWidget {
             Wrap(
               spacing: spacingSm,
               children: [
-                _buildSportPill(context, 'Calcio', Icons.sports_soccer, selectedSport, Colors.blue, (val) => selectedSport = val),
-                _buildSportPill(context, 'Basket', Icons.sports_basketball, selectedSport, Colors.orange, (val) => selectedSport = val),
-                _buildSportPill(context, 'Volley', Icons.sports_volleyball, selectedSport, Colors.green, (val) => selectedSport = val),
-                _buildSportPill(context, 'Tennis', Icons.sports_tennis, selectedSport, Colors.purple, (val) => selectedSport = val),
+                _buildSportPill('Calcio', Icons.sports_soccer, Colors.blue),
+                _buildSportPill('Basket', Icons.sports_basketball, Colors.orange),
+                _buildSportPill('Volley', Icons.sports_volleyball, Colors.green),
+                _buildSportPill('Tennis', Icons.sports_tennis, Colors.purple),
               ],
             ),
             const SizedBox(height: spacingLg),
@@ -425,8 +435,8 @@ class RegistrationScreen extends StatelessWidget {
             Wrap(
               spacing: spacingSm,
               children: [
-                _buildRolePill(context, 'Giocatore', Icons.person, selectedRole, Colors.green, (val) => selectedRole = val),
-                _buildRolePill(context, 'Operatore', Icons.business, selectedRole, Colors.blue, (val) => selectedRole = val),
+                _buildRolePill('Giocatore', Icons.person, Colors.green),
+                _buildRolePill('Operatore', Icons.business, Colors.blue),
               ],
             ),
             const SizedBox(height: spacingLg),
@@ -457,8 +467,14 @@ class RegistrationScreen extends StatelessWidget {
                     passwordController.text.isNotEmpty &&
                     selectedSport != null &&
                     selectedRole != null) {
+                  final user = UserModel(
+                    name: nameController.text,
+                    email: emailController.text,
+                    sport: selectedSport!,
+                    role: selectedRole!,
+                  );
                   Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                    MaterialPageRoute(builder: (_) => HomeScreen(user: user)),
                   );
                 }
               },
@@ -489,15 +505,8 @@ class RegistrationScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSportPill(
-    BuildContext context,
-    String label,
-    IconData icon,
-    String? selectedValue,
-    Color color,
-    void Function(String?) onChanged,
-  ) {
-    final isSelected = selectedValue == label;
+  Widget _buildSportPill(String label, IconData icon, Color color) {
+    final isSelected = selectedSport == label;
     return FilterChip(
       selected: isSelected,
       selectedColor: color.withValues(alpha: 0.1),
@@ -516,19 +525,12 @@ class RegistrationScreen extends StatelessWidget {
           ),
         ],
       ),
-      onSelected: (selected) => onChanged(selected ? label : null),
+      onSelected: (selected) => setState(() => selectedSport = selected ? label : null),
     );
   }
 
-  Widget _buildRolePill(
-    BuildContext context,
-    String label,
-    IconData icon,
-    String? selectedValue,
-    Color color,
-    void Function(String?) onChanged,
-  ) {
-    final isSelected = selectedValue == label;
+  Widget _buildRolePill(String label, IconData icon, Color color) {
+    final isSelected = selectedRole == label;
     return FilterChip(
       selected: isSelected,
       selectedColor: color.withValues(alpha: 0.1),
@@ -547,15 +549,24 @@ class RegistrationScreen extends StatelessWidget {
           ),
         ],
       ),
-      onSelected: (selected) => onChanged(selected ? label : null),
+      onSelected: (selected) => setState(() => selectedRole = selected ? label : null),
     );
   }
 }
 
-// --- User Profile Screen ---
+class UserModel {
+  final String name;
+  final String email;
+  final String sport;
+  final String role;
 
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  UserModel({required this.name, required this.email, required this.sport, required this.role});
+}
+
+// --- Home Screen ---
+class HomeScreen extends StatelessWidget {
+  final UserModel user;
+  const HomeScreen({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -563,149 +574,20 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: surfaceBlack,
         foregroundColor: Colors.white,
-        title: const Text('Il mio profilo'),
+        title: Text('Benvenuto, ${user.name}'),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(spacingLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            productTileLight(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 120,
-                    height: 120,
-                    decoration: BoxDecoration(
-                      color: surfacePearl,
-                      shape: BoxShape.circle,
-                      image: const DecorationImage(
-                        fit: BoxFit.cover,
-                        image: NetworkImage(
-                          'https://picsum.photos/seed/profile/200/200',
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: spacingLg),
-                  Text(
-                    'Mario Rossi',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: spacingXs),
-                  Text(
-                    'Centrocampista',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: inkMuted80,
-                        ),
-                  ),
-                  const SizedBox(height: spacingXs),
-                  Text(
-                    'USD Calcio - Divisione Dilettanti',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: inkMuted80,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: spacingXXl),
-            _buildProfileSection(
-              context,
-              'Dati anagrafici',
-              [
-                _buildInfoRow(context, 'Nome completo', 'Mario Rossi'),
-                _buildInfoRow(context, 'Data nascita', '28/03/1995'),
-                _buildInfoRow(context, 'Luogo nascita', 'Roma, Italia'),
-              ],
-            ),
-            const SizedBox(height: spacingXXl),
-            _buildProfileSection(
-              context,
-              'Dati sportivi',
-              [
-                _buildInfoRow(context, 'Ruolo', 'Centrocampista'),
-                _buildInfoRow(context, 'Squadra', 'USD Calcio'),
-                _buildInfoRow(context, 'Anni esperienza', '8'),
-              ],
-            ),
-            const SizedBox(height: spacingXXl),
-            _buildProfileSection(
-              context,
-              'Certificazioni',
-              [
-                _buildInfoRow(context, 'Attestato Basi', 'In corso'),
-                _buildInfoRow(context, 'Cert. Primo Soccorso', '2024'),
-                _buildInfoRow(context, 'Licenza Allenatore', 'Base'),
-              ],
-            ),
-            const SizedBox(height: spacingXXl),
-            Row(
-              children: [
-                Expanded(
-                  child: buildDarkUtility(
-                    onPressed: () {
-                      // TODO: Edit profile
-                    },
-                    child: const Text('Modifica'),
-                  ),
-                ),
-                const SizedBox(width: spacingSm),
-                Expanded(
-                  child: buildPrimaryPill(
-                    onPressed: () {
-                      // TODO: Delete account
-                    },
-                    child: const Text('Rimuovi account'),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: spacingLg),
-          ],
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.all(spacingLg),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('Sei loggato come: ${user.role}', style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: spacingMd),
+              Text('Sport preferito: ${user.sport}', style: Theme.of(context).textTheme.bodyLarge),
+            ],
+          ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildProfileSection(
-    BuildContext context,
-    String title,
-    List<Widget> rows,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.labelLarge),
-        const SizedBox(height: spacingSm),
-        ...rows,
-      ],
-    );
-  }
-
-  Widget _buildInfoRow(
-    BuildContext context,
-    String label,
-    String value,
-  ) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: spacingXs),
-      child: Row(
-        children: [
-          Text(
-            '$label: ',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: ink,
-                  ),
-            ),
-          ),
-        ],
       ),
     );
   }
