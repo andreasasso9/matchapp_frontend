@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'theme.dart';
+import 'models/models.dart';
+import 'screens/screens.dart';
 
 void main() {
   runApp(const MainApp());
@@ -253,7 +255,7 @@ class LoginFormScreen extends StatelessWidget {
                   role: 'Giocatore',
                 );
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => HomeScreen(user: user)),
+                  MaterialPageRoute(builder: (_) => HomeFeedScreen(user: user)),
                 );
               },
               child: const Text('Accedi'),
@@ -474,7 +476,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     role: selectedRole!,
                   );
                   Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => HomeScreen(user: user)),
+                    MaterialPageRoute(builder: (_) => HomeFeedScreen(user: user)),
                   );
                 }
               },
@@ -509,7 +511,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final isSelected = selectedSport == label;
     return FilterChip(
       selected: isSelected,
-      selectedColor: color.withValues(alpha: 0.1),
+      selectedColor: color.withOpacity(0.1),
       backgroundColor: canvas,
       padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
       label: Row(
@@ -533,7 +535,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final isSelected = selectedRole == label;
     return FilterChip(
       selected: isSelected,
-      selectedColor: color.withValues(alpha: 0.1),
+      selectedColor: color.withOpacity(0.1),
       backgroundColor: canvas,
       padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
       label: Row(
@@ -554,42 +556,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }
 }
 
-class UserModel {
-  final String name;
-  final String email;
-  final String sport;
-  final String role;
-
-  UserModel({required this.name, required this.email, required this.sport, required this.role});
-}
-
-// --- Home Screen ---
+// --- Home Screen Feed (Main Feed Screen) ---
+/// Schermata principale con feed interattivo - Utilizza HomeFeedScreen da screens/home_feed_screen.dart
+@Deprecated('Usa HomeFeedScreen invece di questa classe')
 class HomeScreen extends StatelessWidget {
   final UserModel user;
   const HomeScreen({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: surfaceBlack,
-        foregroundColor: Colors.white,
-        title: Text('Benvenuto, ${user.name}'),
-      ),
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.all(spacingLg),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('Sei loggato come: ${user.role}', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: spacingMd),
-              Text('Sport preferito: ${user.sport}', style: Theme.of(context).textTheme.bodyLarge),
-            ],
-          ),
-        ),
-      ),
-    );
+    return HomeFeedScreen(user: user);
   }
 }
 

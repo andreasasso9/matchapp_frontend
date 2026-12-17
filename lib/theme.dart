@@ -56,16 +56,15 @@ ThemeData appleTheme() {
     useMaterial3: false, // We're applying a custom design system, not Material 3
     brightness: Brightness.light,
     primaryColor: primary,
-    colorScheme: ColorScheme.light(
+    colorScheme: const ColorScheme.light(
       primary: primary,
       onPrimary: Colors.white,
       secondary: canvasParchment,
       onSecondary: ink,
       surface: canvas,
       onSurface: ink,
-      error: inkMuted48,
+      error: errorDestructive,
       onError: Colors.white,
-      brightness: Brightness.light,
     ),
     scaffoldBackgroundColor: canvas,
     appBarTheme: const AppBarTheme(
