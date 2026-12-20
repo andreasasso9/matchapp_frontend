@@ -6,6 +6,7 @@ import '../models/offer_model.dart';
 import '../models/user_model.dart';
 import '../theme.dart';
 import '../widgets/offer_card.dart';
+import 'screens.dart';
 
 /// Schermata principale con feed delle offerte di lavoro
 /// Design: lista verticale di card con immagini (News UI)
@@ -23,8 +24,11 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
   int _selectedIndex = 0;
   final ScrollController _scrollController = ScrollController();
   
+  // Lista per le offerte preferite
+  final Set<String> _favoriteOffers = {};
+  
   // Dati fittizi per il feed - in produzione proviene dall'API
-  List<OfferModel> _offers = [
+  final List<OfferModel> _offers = [
     OfferModel(
       id: '1',
       teamName: 'FC San Remo',
@@ -90,19 +94,147 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
       // App Bar con logo e icone
       appBar: _buildAppBar(context),
       
-      // Body con feed
-      body: _buildFeed(),
+      // Body cambia in base alla selezione
+      body: _buildCurrentTab(),
       
       // Bottom Navigation
       bottomNavigationBar: _buildBottomNav(),
       
       // Floating Action Button
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: _selectedIndex == 1 && widget.user.role == 'Operatore' ? FloatingActionButton(
         onPressed: () {
           // TODO: Apri creazione offerta
         },
         backgroundColor: primary,
         child: const Icon(Icons.add, color: Colors.white),
+      ) : null,
+    );
+  }
+
+  Widget _buildCurrentTab() {
+    switch (_selectedIndex) {
+      case 0:
+        return _buildHomeDashboard();
+      case 1:
+        return _buildFeed();
+      case 2:
+        return const MessagesScreen();
+      case 3:
+        return ProfileScreen(user: widget.user);
+      default:
+        return _buildHomeDashboard();
+    }
+  }
+
+  Widget _buildHomeDashboard() {
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(spacingLg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 30,
+                backgroundColor: primary,
+                child: Text(
+                  widget.user.name[0].toUpperCase(),
+                  style: const TextStyle(color: Colors.white, fontSize: 24),
+                ),
+              ),
+              SizedBox(width: spacingMd),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Ciao, ${widget.user.name}!',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  Text(
+                    widget.user.role,
+                    style: TextStyle(color: inkMuted80),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          SizedBox(height: spacingLg),
+          Text(
+            'Panoramica',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          SizedBox(height: spacingMd),
+          Row(
+            children: [
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: EdgeInsets.all(spacingMd),
+                    child: Column(
+                      children: [
+                        Text(
+                          '${_offers.length}',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text('Offerte ricevute', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: spacingMd),
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: EdgeInsets.all(spacingMd),
+                    child: Column(
+                      children: [
+                        Text(
+                          '88%',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text('Match Score medio', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: spacingMd),
+          Row(
+            children: [
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: EdgeInsets.all(spacingMd),
+                    child: Column(
+                      children: [
+                        Text(
+                          '12',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: Colors.orange,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text('Visualizzazioni profilo', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -136,7 +268,26 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
         IconButton(
           icon: const Icon(Icons.search),
           onPressed: () {
-            // TODO: Apri schermata ricerca
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SearchScreen(),
+              ),
+            );
+          },
+        ),
+        // Preferiti
+        IconButton(
+          icon: const Icon(Icons.bookmark),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => FavoritesScreen(
+                  favorites: _offers.where((offer) => _favoriteOffers.contains(offer.id)).toList(),
+                ),
+              ),
+            );
           },
         ),
         // notifiche
@@ -180,10 +331,28 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
           }
           
           final offer = _offers[index - 1];
+          final isFavorite = _favoriteOffers.contains(offer.id);
           return OfferCard(
             offer: offer,
             onTap: () {
-              // TODO: Vai a dettagli offerta
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => OfferDetailScreen(
+                    offer: offer,
+                    isFavorite: isFavorite,
+                    onFavoriteToggle: () {
+                      setState(() {
+                        if (_favoriteOffers.contains(offer.id)) {
+                          _favoriteOffers.remove(offer.id);
+                        } else {
+                          _favoriteOffers.add(offer.id);
+                        }
+                      });
+                    },
+                  ),
+                ),
+              );
             },
           );
         },
