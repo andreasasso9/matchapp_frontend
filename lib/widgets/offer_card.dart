@@ -1,6 +1,6 @@
 /// Widget per le card delle offerte di lavoro
 /// Basato sui template AirBnB Redesign UI Kit e News UI Flutter UI Kit
-library widgets;
+library;
 
 import 'package:material_ui/material_ui.dart';
 import '../models/offer_model.dart';
@@ -31,7 +31,7 @@ class OfferCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(roundedMd),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 12,
               offset: const Offset(0, 2),
             ),
@@ -90,7 +90,7 @@ class OfferCard extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(roundedMd)),
                 gradient: LinearGradient(
-                  colors: [Colors.black.withOpacity(0.6), Colors.transparent],
+                  colors: [Colors.black.withValues(alpha: 0.6), Colors.transparent],
                   begin: Alignment.bottomCenter,
                   end: Alignment.topCenter,
                 ),
@@ -110,9 +110,18 @@ class OfferCard extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(roundedXs),
                   ),
+                  child: Text(
+                    _getSportIcon(offer.sport),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+                Container(
                   child: Text(
                     _getSportIcon(offer.sport),
                     style: const TextStyle(
@@ -138,7 +147,7 @@ class OfferCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.amber.withOpacity(0.9),
+        color: Colors.amber.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(roundedXs),
       ),
       child: Row(
@@ -166,7 +175,7 @@ class OfferCard extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 6),
           decoration: BoxDecoration(
-            color: primary.withOpacity(0.1),
+            color: primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(roundedPill),
           ),
           child: Text(
@@ -312,7 +321,7 @@ class MatchScoreDetail extends StatelessWidget {
             Container(
               height: 8,
               width: double.infinity,
-              color: Colors.grey.withOpacity(0.2),
+                            color: Colors.grey.withValues(alpha: 0.2),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
               ),
