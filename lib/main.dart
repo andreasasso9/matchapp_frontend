@@ -511,7 +511,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final isSelected = selectedSport == label;
     return FilterChip(
       selected: isSelected,
-      selectedColor: color.withOpacity(0.1),
+      selectedColor: color.withValues(alpha: 0.1),
       backgroundColor: canvas,
       padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
       label: Row(
@@ -535,7 +535,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final isSelected = selectedRole == label;
     return FilterChip(
       selected: isSelected,
-      selectedColor: color.withOpacity(0.1),
+      selectedColor: color.withValues(alpha: 0.1),
       backgroundColor: canvas,
       padding: EdgeInsets.symmetric(horizontal: spacingSm, vertical: 8),
       label: Row(
