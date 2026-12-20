@@ -1,4 +1,4 @@
-/// Widget per il badge verificato
+// Widget per il badge verificato
 import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 
