@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
+import '../screens/profile_screen.dart';
 
-/// Schermata principale per gli Atleti
-/// Visualizza offerte compatibili e profilo atleta
+// Schermata principale per gli Atleti
+// Visualizza offerte compatibili e profilo atleta
 class AthleteHomeScreen extends StatefulWidget {
   final UserModel user;
   
@@ -16,11 +17,49 @@ class AthleteHomeScreen extends StatefulWidget {
 class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
   int _selectedIndex = 0;
   
+  static List<Widget> _buildScreens(UserModel user) {
+    return [
+      // Index 0: Home dashboard
+      Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.people,
+              size: 80,
+              color: primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Benvenuto, ${user.name}!',
+              style: TextStyle(fontSize: 20, color: primary),
+              textAlign: TextAlign.center,
+            ),
+            const Text(
+              'Puoi consultare le offerte di lavoro compatibili con il tuo profilo',
+              style: TextStyle(fontSize: 16, color: inkMuted80),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+      // Index 1: Offerte
+      Center(
+        child: Text(
+          'Offerte per atleta',
+          style: TextStyle(fontSize: 24, color: primary),
+        ),
+      ),
+      // Index 2: Profilo
+      ProfileScreen(user: user),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(context),
-      body: _buildBody(),
+      body: _buildScreens(widget.user)[_selectedIndex],
       bottomNavigationBar: _buildBottomNav(),
     );
   }
@@ -55,44 +94,16 @@ class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
     );
   }
   
-  Widget _buildBody() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.people,
-            size: 80,
-            color: primary,
-          ),
-          const SizedBox(height: spacingLg),
-          Text(
-            'Benvenuto, ${widget.user.name}!',
-            style: Theme.of(context).textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: spacingMd),
-          Text(
-            'Puoi consultare le offerte di lavoro compatibili con il tuo profilo',
-            style: Theme.of(context).textTheme.bodyLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: spacingLg),
-          buildPrimaryPill(
-            onPressed: () {
-              // TODO: Vai a ricerca offerte
-            },
-            child: const Text('Visualizza Offerte'),
-          ),
-        ],
-      ),
-    );
-  }
-  
-  BottomNavigationBar _buildBottomNav() {
+  Widget _buildBottomNav() {
     return BottomNavigationBar(
       currentIndex: _selectedIndex,
-      onTap: (index) => setState(() => _selectedIndex = index),
+      onTap: (index) {
+        setState(() => _selectedIndex = index);
+        // Naviga a Profilo se selezionato
+        if (index == 2) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen(user: widget.user)));
+        }
+      },
       type: BottomNavigationBarType.fixed,
       backgroundColor: surfaceBlack,
       selectedItemColor: primary,

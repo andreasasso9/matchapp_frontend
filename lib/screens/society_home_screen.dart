@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
+import '../screens/profile_screen.dart';
 
 // Schermata principale per le Società
 // Pubblica offerte, gestisce candidati e visualizza profili verificati
@@ -15,19 +16,51 @@ class SocietyHomeScreen extends StatefulWidget {
 
 class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
   int _selectedIndex = 0;
-  // TODO: In produzione, queste offerte verrebbero dal backend
-  final List<OfferModel> _publishedOffers = [];
-  // TODO: In produzione, questi candidati verrebbero dal backend
-  final List<UserModel> _candidates = [];
   
+  static List<Widget> _buildScreens(UserModel user) {
+    return [
+      // Index 0: Home dashboard
+      Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.work_outline,
+              size: 80,
+              color: inkMuted48,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Nessuna offerta pubblicata',
+              style: TextStyle(fontSize: 20, color: inkMuted80),
+              textAlign: TextAlign.center,
+            ),
+            const Text(
+              'Puoi pubblicare la tua prima offerta per cercare personale tecnico',
+              style: TextStyle(fontSize: 16, color: inkMuted80),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+      // Index 1: Offerte
+      Center(
+        child: Text(
+          'Offerte per società',
+          style: TextStyle(fontSize: 24, color: primary),
+        ),
+      ),
+      // Index 2: Profilo
+      ProfileScreen(user: user),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(context),
-      body: _buildBody(),
+      body: _buildScreens(widget.user)[_selectedIndex],
       bottomNavigationBar: _buildBottomNav(),
-      floatingActionButton: _buildFab(),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
   
@@ -75,250 +108,16 @@ class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
     );
   }
   
-  Widget _buildEmptyState() {
-    return _emptyState(
-      icon: Icons.work_outline,
-      title: 'Nessuna offerta pubblicata',
-      subtitle: 'Puoi pubblicare la tua prima offerta per cercare personale tecnico',
-      onAction: () {},
-      actionWidget: buildPearlCapsule(
-        onPressed: () {
-          // TODO: Pubblica nuova offerta
-        },
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(Icons.add, size: 16, color: inkMuted80),
-            SizedBox(width: 4),
-            Text('Pubblica', style: TextStyle(fontSize: 12, color: inkMuted80)),
-          ],
-        ),
-      ),
-    );
-  }
-  
-  Widget _buildBody() {
-    if (_publishedOffers.isEmpty && _candidates.isEmpty) {
-      return _buildEmptyState();
-    }
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(spacingLg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (_publishedOffers.isNotEmpty) ...[
-            Text(
-              'Offerte pubblicate',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            SizedBox(height: spacingLg),
-            ..._publishedOffers.map((offer) => _buildOfferSummary(offer)),
-            const SizedBox(height: spacingLg),
-          ],
-          if (_candidates.isNotEmpty) ...[
-            Text(
-              'Candidati ricevuti',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            SizedBox(height: spacingLg),
-            ..._candidates.map((candidate) => _buildCandidateSummary(candidate)),
-          ],
-        ],
-      ),
-    );
-  }
-  
-  Widget _buildOfferSummary(OfferModel offer) {
-    return Card(
-      margin: EdgeInsets.only(bottom: spacingLg),
-      child: Padding(
-        padding: EdgeInsets.all(spacingLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8),
-                  color: canvas,
-                  child: Icon(
-                    _getSportIcon(offer.sport),
-                    size: 20,
-                    color: primary,
-                  ),
-                ),
-                const SizedBox(width: spacingMd),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${offer.teamName} - ${offer.position}',
-                        style: Theme.of(context).textTheme.bodyLarge,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: spacingXs),
-                      Text(
-                        '${offer.sport} • ${offer.location}',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: inkMuted80,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: spacingMd),
-            Row(
-              children: [
-                Text(
-                  '€${offer.experienceLevel?.toString() ?? 'N/A'}/m',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const Spacer(),
-                buildSecondaryPill(
-                  onPressed: () {},
-                  child: const Text('Visualizza', style: TextStyle(fontSize: 12)),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-  
-  Widget _buildCandidateSummary(UserModel candidate) {
-    return Card(
-      margin: EdgeInsets.only(bottom: spacingLg),
-      child: Padding(
-        padding: EdgeInsets.all(spacingLg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: primary,
-                  child: Text(
-                    candidate.name[0].toUpperCase(),
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
-                  ),
-                ),
-                const SizedBox(width: spacingMd),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${candidate.name} - ${candidate.role.displayName}',
-                        style: Theme.of(context).textTheme.bodyLarge,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: spacingXs),
-                      Text(
-                        '${candidate.sport} • ${candidate.experienceLevel?.toString() ?? 'N/A'} anni esperienza',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: inkMuted80,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: spacingMd),
-            Row(
-              children: [
-                // Match Score badge
-                if (candidate.isElite)
-                  CircleAvatar(
-                    radius: 12,
-                    backgroundColor: Colors.amber,
-                    child: Text(
-                      '${candidate.matchScore!.toInt()}%',
-                      style: const TextStyle(color: Colors.white, fontSize: 10),
-                    ),
-                  ),
-                const Spacer(),
-                buildSecondaryPill(
-                  onPressed: () {},
-                  child: const Text('Contatta', style: TextStyle(fontSize: 12)),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-  
-  Widget _emptyState({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onAction,
-    required Widget actionWidget,
-  }) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            icon,
-            size: 80,
-            color: inkMuted48,
-          ),
-          const SizedBox(height: spacingLg),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: spacingMd),
-          Text(
-            subtitle,
-            style: Theme.of(context).textTheme.bodyLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: spacingLg),
-          actionWidget,
-        ],
-      ),
-    );
-  }
-  
-IconData _getSportIcon(String sport) {
-    switch (sport.toLowerCase()) {
-      case 'calcio':
-        return Icons.sports_soccer;
-      case 'basket':
-        return Icons.sports_basketball;
-      case 'volley':
-        return Icons.sports_volleyball;
-      default:
-        return Icons.sports;
-    }
-  }
-  
-  Widget _buildFab() {
-    return FloatingActionButton(
-      onPressed: () {
-        // TODO: Pubblica nuova offerta
-      },
-      backgroundColor: primary,
-      child: const Icon(Icons.add, color: Colors.white),
-    );
-  }
-  
-  BottomNavigationBar _buildBottomNav() {
+  Widget _buildBottomNav() {
     return BottomNavigationBar(
       currentIndex: _selectedIndex,
-      onTap: (index) => setState(() => _selectedIndex = index),
+      onTap: (index) {
+        setState(() => _selectedIndex = index);
+        // Naviga a Profilo se selezionato
+        if (index == 2) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen(user: widget.user)));
+        }
+      },
       type: BottomNavigationBarType.fixed,
       backgroundColor: surfaceBlack,
       selectedItemColor: primary,
