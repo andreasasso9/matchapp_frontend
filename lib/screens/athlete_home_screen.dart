@@ -7,7 +7,7 @@ import '../screens/profile_screen.dart';
 // Visualizza offerte compatibili e profilo atleta
 class AthleteHomeScreen extends StatefulWidget {
   final UserModel user;
-  
+
   const AthleteHomeScreen({super.key, required this.user});
 
   @override
@@ -16,7 +16,7 @@ class AthleteHomeScreen extends StatefulWidget {
 
 class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
   int _selectedIndex = 0;
-  
+
   static List<Widget> _buildScreens(UserModel user) {
     return [
       // Index 0: Home dashboard
@@ -59,11 +59,14 @@ class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(context),
-      body: _buildScreens(widget.user)[_selectedIndex],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _buildScreens(widget.user),
+      ),
       bottomNavigationBar: _buildBottomNav(),
     );
   }
-  
+
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       backgroundColor: surfaceBlack,
@@ -93,16 +96,12 @@ class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
       ],
     );
   }
-  
+
   Widget _buildBottomNav() {
     return BottomNavigationBar(
       currentIndex: _selectedIndex,
       onTap: (index) {
         setState(() => _selectedIndex = index);
-        // Naviga a Profilo se selezionato
-        if (index == 2) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen(user: widget.user)));
-        }
       },
       type: BottomNavigationBarType.fixed,
       backgroundColor: surfaceBlack,

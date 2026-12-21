@@ -7,7 +7,7 @@ import '../screens/profile_screen.dart';
 // Pubblica offerte, gestisce candidati e visualizza profili verificati
 class SocietyHomeScreen extends StatefulWidget {
   final UserModel user;
-  
+
   const SocietyHomeScreen({super.key, required this.user});
 
   @override
@@ -16,7 +16,7 @@ class SocietyHomeScreen extends StatefulWidget {
 
 class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
   int _selectedIndex = 0;
-  
+
   static List<Widget> _buildScreens(UserModel user) {
     return [
       // Index 0: Home dashboard
@@ -59,11 +59,14 @@ class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(context),
-      body: _buildScreens(widget.user)[_selectedIndex],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _buildScreens(widget.user),
+      ),
       bottomNavigationBar: _buildBottomNav(),
     );
   }
-  
+
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       backgroundColor: surfaceBlack,
@@ -107,16 +110,12 @@ class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
       ],
     );
   }
-  
+
   Widget _buildBottomNav() {
     return BottomNavigationBar(
       currentIndex: _selectedIndex,
       onTap: (index) {
         setState(() => _selectedIndex = index);
-        // Naviga a Profilo se selezionato
-        if (index == 2) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen(user: widget.user)));
-        }
       },
       type: BottomNavigationBarType.fixed,
       backgroundColor: surfaceBlack,

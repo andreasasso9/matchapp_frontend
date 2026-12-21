@@ -7,7 +7,7 @@ import '../screens/profile_screen.dart';
 // Visualizza offerte, Match Score e gestione profilo verificato
 class OperatorHomeScreen extends StatefulWidget {
   final UserModel user;
-  
+
   const OperatorHomeScreen({super.key, required this.user});
 
   @override
@@ -16,7 +16,7 @@ class OperatorHomeScreen extends StatefulWidget {
 
 class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
   int _selectedIndex = 0;
-  
+
   static List<Widget> _buildScreens(UserModel user) {
     return [
       // Index 0: Home dashboard
@@ -59,11 +59,14 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(context),
-      body: _buildScreens(widget.user)[_selectedIndex],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _buildScreens(widget.user),
+      ),
       bottomNavigationBar: _buildBottomNav(),
     );
   }
-  
+
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       backgroundColor: surfaceBlack,
@@ -106,16 +109,12 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
       ],
     );
   }
-  
+
   Widget _buildBottomNav() {
     return BottomNavigationBar(
       currentIndex: _selectedIndex,
       onTap: (index) {
         setState(() => _selectedIndex = index);
-        // Naviga a Profilo se selezionato
-        if (index == 2) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileScreen(user: widget.user)));
-        }
       },
       type: BottomNavigationBarType.fixed,
       backgroundColor: surfaceBlack,
