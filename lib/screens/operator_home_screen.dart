@@ -74,6 +74,22 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
       automaticallyImplyLeading: false,
       title: const Text('MatchApp'),
       actions: [
+        // Notifiche con dropdown
+        IconButton(
+          icon: const Icon(Icons.notifications),
+          onPressed: () {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: surfaceBlack,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              ),
+              builder: (BuildContext context) {
+                return _buildNotificationSheet(context);
+              },
+            );
+          },
+        ),
         // Match Score badge per operatori
         if (widget.user.isElite)
           Padding(
@@ -87,13 +103,6 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
               ),
             ),
           ),
-        // Notifiche
-        IconButton(
-          icon: const Icon(Icons.notifications_none),
-          onPressed: () {
-            // TODO: Apri notifiche
-          },
-        ),
         // Profilo
         Padding(
           padding: EdgeInsets.symmetric(horizontal: spacingXs),
@@ -107,6 +116,80 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildNotificationSheet(BuildContext context) {
+    return Container(
+      height: 300,
+      color: surfaceBlack,
+      child: _buildNotificationContent(context),
+    );
+  }
+
+  Widget _buildNotificationContent(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.all(spacingMd),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Titolo
+            Text(
+              'Notifiche',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: primary,
+              ),
+            ),
+            const SizedBox(height: spacingXs),
+            // Divider
+            Divider(color: inkMuted48),
+            const SizedBox(height: spacingMd),
+            // Contenuto notifiche
+            _buildNotificationsList(context),
+            const SizedBox(height: spacingMd),
+            // Bottone chiudi
+            Center(
+              child: buildPrimaryPill(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: const Text('Chiudi'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNotificationsList(BuildContext context) {
+    // TODO: Sostituire con dati reali dal backend
+    final notifications = <String>[];
+
+    if (notifications.isEmpty) {
+      return Center(
+        child: Text(
+          'Nessuna notifica',
+          style: TextStyle(color: inkMuted80),
+        ),
+      );
+    }
+
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: notifications.length,
+      itemBuilder: (context, index) {
+        final notif = notifications[index];
+        return ListTile(
+          leading: Icon(Icons.notifications_none, color: inkMuted48),
+          title: Text(notif),
+          trailing: Icon(Icons.check, color: primary, size: 20),
+        );
+      },
     );
   }
 
