@@ -165,14 +165,19 @@ class OpeningScreen extends StatelessWidget {
 
 // --- Login Form Screen (custom, no FlutterLogin) ---
 
-class LoginFormScreen extends StatelessWidget {
+class LoginFormScreen extends StatefulWidget {
   const LoginFormScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final emailController = TextEditingController();
-    final passwordController = TextEditingController();
+  State<LoginFormScreen> createState() => _LoginFormScreenState();
+}
 
+class _LoginFormScreenState extends State<LoginFormScreen> {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: surfaceBlack,
@@ -248,14 +253,29 @@ class LoginFormScreen extends StatelessWidget {
             // Login button (primary pill)
             buildPrimaryPill(
               onPressed: () {
+                // Simula login con ruolo basato sull'email
+                String roleStr = 'operator'; // default
+                if (emailController.text.contains('@society')) {
+                  roleStr = 'society';
+                } else if (emailController.text.contains('@operator')) {
+                  roleStr = 'operator';
+                } else {
+                  roleStr = 'athlete';
+                }
+                
                 final user = UserModel(
                   name: 'Mario Rossi',
                   email: emailController.text,
                   sport: 'Calcio',
-                  role: 'Giocatore',
+                  role: UserRole.values.firstWhere(
+                    (r) => r.displayName == roleStr,
+                    orElse: () => UserRole.operator,
+                  ),
                 );
+                
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => HomeFeedScreen(user: user)),
+                  MaterialPageRoute(
+                      builder: (_) => _getScreenForRole(user.role, user: user)),
                 );
               },
               child: const Text('Accedi'),
@@ -273,7 +293,7 @@ class LoginFormScreen extends StatelessWidget {
                 const SizedBox(width: spacingXs),
                 buildDarkUtility(
                   onPressed: () {
-                    Navigator.of(context).pushNamed('/registration');
+                    Navigator.of(context).pop();
                   },
                   child: const Text('Registrati'),
                 ),
@@ -284,9 +304,29 @@ class LoginFormScreen extends StatelessWidget {
       ),
     );
   }
+  
+  Widget _getScreenForRole(UserRole role, {required UserModel user}) {
+    switch (role) {
+      case UserRole.athlete:
+        return AthleteHomeScreen(user: user);
+      case UserRole.operator:
+        return OperatorHomeScreen(user: user);
+      case UserRole.society:
+        return SocietyHomeScreen(user: user);
+    }
+  }
 }
 
 // --- Registration Screen ---
+
+enum RegistrationRole {
+  athlete('Atleta'),
+  operator('Operatore'),
+  society('Società');
+
+  final String displayName;
+  const RegistrationRole(this.displayName);
+}
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -300,7 +340,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   String? selectedSport;
-  String? selectedRole;
+  RegistrationRole? selectedRole;
 
   @override
   Widget build(BuildContext context) {
@@ -437,8 +477,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             Wrap(
               spacing: spacingSm,
               children: [
-                _buildRolePill('Giocatore', Icons.person, Colors.green),
+                _buildRolePill('Atleta', Icons.person, Colors.green),
                 _buildRolePill('Operatore', Icons.business, Colors.blue),
+                _buildRolePill('Società', Icons.groups, Colors.orange),
               ],
             ),
             const SizedBox(height: spacingLg),
@@ -473,11 +514,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     name: nameController.text,
                     email: emailController.text,
                     sport: selectedSport!,
-                    role: selectedRole!,
+                    role: selectedRole!.userRole,
                   );
                   Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => HomeFeedScreen(user: user)),
-                  );
+                    MaterialPageRoute(
+                        builder: (_) => _getScreenForRole(selectedRole!.userRole,
+                            user: user)));
                 }
               },
               child: const Text('Registrati'),
@@ -532,7 +574,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }
 
   Widget _buildRolePill(String label, IconData icon, Color color) {
-    final isSelected = selectedRole == label;
+    final isSelected = selectedRole?.displayName == label;
     return FilterChip(
       selected: isSelected,
       selectedColor: color.withValues(alpha: 0.1),
@@ -551,12 +593,39 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           ),
         ],
       ),
-      onSelected: (selected) => setState(() => selectedRole = selected ? label : null),
+      onSelected: (selected) =>
+          setState(() => selectedRole = selected ? RegistrationRole.values.firstWhere((r) => r.displayName == label, orElse: () => RegistrationRole.athlete) : null),
     );
+  }
+
+  Widget _getScreenForRole(UserRole role, {required UserModel user}) {
+    switch (role) {
+      case UserRole.athlete:
+        return AthleteHomeScreen(user: user);
+      case UserRole.operator:
+        return OperatorHomeScreen(user: user);
+      case UserRole.society:
+        return SocietyHomeScreen(user: user);
+    }
+  }
+}
+
+// Helper to convert RegistrationRole to UserRole
+extension RegistrationRoleExtension on RegistrationRole {
+  UserRole get userRole {
+    switch (this) {
+      case RegistrationRole.athlete:
+        return UserRole.athlete;
+      case RegistrationRole.operator:
+        return UserRole.operator;
+      case RegistrationRole.society:
+        return UserRole.society;
+    }
   }
 }
 
 // --- Home Screen Feed (Main Feed Screen) ---
+
 /// Schermata principale con feed interattivo - Utilizza HomeFeedScreen da screens/home_feed_screen.dart
 @Deprecated('Usa HomeFeedScreen invece di questa classe')
 class HomeScreen extends StatelessWidget {

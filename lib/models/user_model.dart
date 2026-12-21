@@ -1,12 +1,38 @@
+// Estensione utilitaria per operazioni di lista
+extension FirstOrDefaultExtension<T> on List<T> {
+  T? firstOrDefault({T? defaultValue}) {
+    if (isNotEmpty) return first;
+    return defaultValue;
+  }
+}
+
+// Estensione per Iterable
+extension FirstOrDefaultIterableExtension<T> on Iterable<T> {
+  T? firstOrDefault({T? defaultValue}) {
+    if (isNotEmpty) return first;
+    return defaultValue;
+  }
+}
+
 // Model utente per MatchApp
 // Gestisce dati anagrafici, sport, ruolo e stato di verifica
+
+/// Ruoli supportati nell'app
+enum UserRole {
+  operator('Operatore'),
+  athlete('Atleta'),
+  society('Società');
+
+  final String displayName;
+  const UserRole(this.displayName);
+}
 
 /// Model utente per MatchApp
 class UserModel {
   final String name;
   final String email;
   final String sport;
-  final String role;
+  final UserRole role;
   final String? profileImage;
   final int? experienceLevel;
   final List<String> certifications;
@@ -27,11 +53,18 @@ class UserModel {
 
   /// Factory per creare un utente da JSON
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    final roleValue = json['role'] as String?;
+    final role = roleValue != null
+        ? UserRole.values.firstWhere(
+            (r) => r.displayName == roleValue,
+            orElse: () => UserRole.operator,
+          )
+        : UserRole.operator;
     return UserModel(
       name: json['name'] as String,
       email: json['email'] as String,
       sport: json['sport'] as String,
-      role: json['role'] as String,
+      role: role,
       profileImage: json['profileImage'] as String?,
       experienceLevel: json['experienceLevel'] as int?,
       certifications: json['certifications'] != null 
@@ -50,7 +83,7 @@ class UserModel {
       'name': name,
       'email': email,
       'sport': sport,
-      'role': role,
+      'role': role.displayName,
       'profileImage': profileImage,
       'experienceLevel': experienceLevel,
       'certifications': certifications,

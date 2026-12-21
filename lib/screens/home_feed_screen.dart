@@ -101,7 +101,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
       bottomNavigationBar: _buildBottomNav(),
       
       // Floating Action Button
-      floatingActionButton: _selectedIndex == 1 && widget.user.role == 'Operatore' ? FloatingActionButton(
+      floatingActionButton: _selectedIndex == 1 && widget.user.role == UserRole.operator ? FloatingActionButton(
         onPressed: () {
           // TODO: Apri creazione offerta
         },
@@ -151,7 +151,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   Text(
-                    widget.user.role,
+                    widget.user.role.displayName,
                     style: TextStyle(color: inkMuted80),
                   ),
                 ],
@@ -370,7 +370,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const Spacer(),
-          if (widget.user.isElite || widget.user.role == 'Operatore')
+          if (widget.user.isElite || widget.user.role == UserRole.operator)
             const VerifiedBadge(isVerified: true),
         ],
       ),

@@ -36,7 +36,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           Center(
             child: Text(
-              user.role,
+              user.role.displayName,
               style: TextStyle(color: inkMuted80),
             ),
           ),
