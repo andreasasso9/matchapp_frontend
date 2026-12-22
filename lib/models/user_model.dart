@@ -27,6 +27,16 @@ enum UserRole {
   const UserRole(this.displayName);
 }
 
+/// Ruoli di ruolo/mano supportati per gli atleti
+enum DominantHand {
+  right('Destro'),
+  left('Mancino'),
+  both('Entrambi');
+
+  final String displayName;
+  const DominantHand(this.displayName);
+}
+
 /// Model utente per MatchApp
 class UserModel {
   final String name;
@@ -38,6 +48,8 @@ class UserModel {
   final List<String> certifications;
   final bool isElite;
   final double? matchScore;
+  final String? playerPosition;
+  final DominantHand? dominantHand;
 
   const UserModel({
     required this.name,
@@ -49,7 +61,38 @@ class UserModel {
     this.certifications = const [],
     this.isElite = false,
     this.matchScore,
+    this.playerPosition,
+    this.dominantHand,
   });
+
+  /// Crea una copia dell'utente aggiornando i campi specificati
+  UserModel copyWith({
+    String? name,
+    String? email,
+    String? sport,
+    UserRole? role,
+    String? profileImage,
+    int? experienceLevel,
+    List<String>? certifications,
+    bool? isElite,
+    double? matchScore,
+    String? playerPosition,
+    DominantHand? dominantHand,
+  }) {
+    return UserModel(
+      name: name ?? this.name,
+      email: email ?? this.email,
+      sport: sport ?? this.sport,
+      role: role ?? this.role,
+      profileImage: profileImage ?? this.profileImage,
+      experienceLevel: experienceLevel ?? this.experienceLevel,
+      certifications: certifications ?? this.certifications,
+      isElite: isElite ?? this.isElite,
+      matchScore: matchScore ?? this.matchScore,
+      playerPosition: playerPosition ?? this.playerPosition,
+      dominantHand: dominantHand ?? this.dominantHand,
+    );
+  }
 
   /// Factory per creare un utente da JSON
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -74,6 +117,13 @@ class UserModel {
       matchScore: json['matchScore'] != null 
           ? (json['matchScore'] as num).toDouble() 
           : null,
+      playerPosition: json['playerPosition'] as String?,
+      dominantHand: json['dominantHand'] != null
+          ? DominantHand.values.firstWhere(
+              (h) => h.displayName == json['dominantHand'],
+              orElse: () => DominantHand.right,
+            )
+          : null,
     );
   }
 
@@ -89,6 +139,8 @@ class UserModel {
       'certifications': certifications,
       'isElite': isElite,
       'matchScore': matchScore,
+      'playerPosition': playerPosition,
+      'dominantHand': dominantHand?.displayName,
     };
   }
 }

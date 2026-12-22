@@ -42,6 +42,13 @@ class ProfileScreen extends StatelessWidget {
                   style: TextStyle(color: primary, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
+                if (user.playerPosition != null || user.dominantHand != null) ...[
+                  const SizedBox(height: spacingXs),
+                  if (user.playerPosition != null)
+                    Text('Posizione: ${user.playerPosition}', style: const TextStyle(color: inkMuted80)),
+                  if (user.dominantHand != null)
+                    Text('Mano/Piede: ${user.dominantHand!.displayName}', style: const TextStyle(color: inkMuted80)),
+                ],
                 if (user.isElite)
                   const VerifiedBadge(isVerified: true),
               ],

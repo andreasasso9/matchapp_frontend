@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'theme.dart';
 import 'models/models.dart';
 import 'screens/screens.dart';
+import 'screens/athlete_role_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -19,6 +20,9 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routes: {
         '/registration': (context) => const RegistrationScreen(),
+        '/athlete_role': (context) => AthleteRoleScreen(
+              user: ModalRoute.of(context)!.settings.arguments as UserModel,
+            ),
       },
     );
   }
@@ -341,6 +345,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final passwordController = TextEditingController();
   String? selectedSport;
   RegistrationRole? selectedRole;
+  String? selectedPosition;
+  DominantHand? selectedHand;
 
   @override
   Widget build(BuildContext context) {
@@ -510,16 +516,30 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     passwordController.text.isNotEmpty &&
                     selectedSport != null &&
                     selectedRole != null) {
-                  final user = UserModel(
-                    name: nameController.text,
-                    email: emailController.text,
-                    sport: selectedSport!,
-                    role: selectedRole!.userRole,
-                  );
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(
-                        builder: (_) => _getScreenForRole(selectedRole!.userRole,
-                            user: user)));
+                  if (selectedRole == RegistrationRole.athlete) {
+                    // For athlete role, redirect to the role selection screen for position and handedness
+                    final user = UserModel(
+                      name: nameController.text,
+                      email: emailController.text,
+                      sport: selectedSport!,
+                      role: UserRole.athlete,
+                    );
+                    Navigator.of(context).pushNamed(
+                      '/athlete_role',
+                      arguments: user,
+                    );
+                  } else {
+                    final user = UserModel(
+                      name: nameController.text,
+                      email: emailController.text,
+                      sport: selectedSport!,
+                      role: selectedRole!.userRole,
+                    );
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                          builder: (_) => _getScreenForRole(selectedRole!.userRole,
+                              user: user)));
+                  }
                 }
               },
               child: const Text('Registrati'),
