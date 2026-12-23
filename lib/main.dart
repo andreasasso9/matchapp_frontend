@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'theme.dart';
 import 'models/models.dart';
-import 'screens/screens.dart';
 import 'screens/athlete_role_screen.dart';
 import 'screens/unified_home_screen.dart';
 import 'widgets/offer_card.dart';

@@ -132,7 +132,7 @@ class _CreateOfferSheetState extends State<CreateOfferSheet> {
                   children: [
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: _selectedSport,
+                        initialValue: _selectedSport,
                         decoration: const InputDecoration(labelText: 'Sport'),
                         items: _sports.map((sport) {
                           return DropdownMenuItem(
@@ -148,7 +148,7 @@ class _CreateOfferSheetState extends State<CreateOfferSheet> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        value: _selectedContractType,
+                        initialValue: _selectedContractType,
                         decoration: const InputDecoration(labelText: 'Contratto'),
                         items: _contractTypes.map((type) {
                           return DropdownMenuItem(
