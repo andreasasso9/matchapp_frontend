@@ -185,7 +185,7 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
       // Floating Action Button per candidarsi
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          // TODO: Apri form candidatura
+          _showApplicationConfirmationDialog(context);
         },
         label: const Text('Candidati'),
         icon: const Icon(Icons.send),
@@ -523,5 +523,38 @@ class _OfferDetailScreenState extends State<OfferDetailScreen> {
     } else {
       return '${difference.inDays ~/ 365} anni fa';
     }
+  }
+
+  void _showApplicationConfirmationDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Conferma candidatura'),
+          content: const Text('Sei sicuro di voler candidarti per questa offerta?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Annulla'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Candidatura in corso...'),
+                    ),
+                  );
+                }
+              },
+              child: const Text('Candidati'),
+            ),
+          ],
+        );
+      },
+    );
   }
 }

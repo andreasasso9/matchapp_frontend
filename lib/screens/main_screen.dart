@@ -5,19 +5,20 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
 import '../screens/profile_screen.dart';
+import '../screens/messages_screen.dart';
 import 'offers_screen.dart';
 
 /// Schermata principale unificata che adatta l'interfaccia in base al ruolo
-class UnifiedHomeScreen extends StatefulWidget {
+class MainScreen extends StatefulWidget {
   final UserModel user;
 
-  const UnifiedHomeScreen({super.key, required this.user});
+  const MainScreen({super.key, required this.user});
 
   @override
-  State<UnifiedHomeScreen> createState() => _UnifiedHomeScreenState();
+  State<MainScreen> createState() => _MainScreenState();
 }
 
-class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
+class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
   // Lista delle tab bar (stessa per tutti i ruoli)
@@ -31,6 +32,11 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
       icon: Icon(Icons.list_outlined),
       activeIcon: Icon(Icons.list),
       label: 'Offerte',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.chat_bubble_outline),
+      activeIcon: Icon(Icons.chat),
+      label: 'Messaggi',
     ),
     BottomNavigationBarItem(
       icon: Icon(Icons.person_outline),
@@ -60,6 +66,8 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
         // Per atleta, la tab Offerte mostra il feed
         return OffersScreen(user: widget.user, showBottomNav: false);
       case 2:
+        return MessagesScreen();
+      case 3:
         return ProfileScreen(user: widget.user);
       default:
         return const Center(child: Text('Schermata non disponibile'));
@@ -211,6 +219,8 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
         // Per operatore, la tab Offerte mostra HomeFeedScreen
         return OffersScreen(user: widget.user, showBottomNav: false);
       case 2:
+        return MessagesScreen();
+      case 3:
         return ProfileScreen(user: widget.user);
       default:
         return const Center(child: Text('Schermata non disponibile'));
@@ -248,6 +258,8 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
         // Per società, la tab Offerte mostra HomeFeedScreen
         return OffersScreen(user: widget.user, showBottomNav: false);
       case 2:
+        return MessagesScreen();
+      case 3:
         return ProfileScreen(user: widget.user);
       default:
         return const Center(child: Text('Schermata non disponibile'));
@@ -348,6 +360,7 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
       _buildScreenForIndex(0),
       _buildScreenForIndex(1),
       _buildScreenForIndex(2),
+      _buildScreenForIndex(3),
     ];
   }
 }
