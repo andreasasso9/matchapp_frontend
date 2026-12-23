@@ -327,17 +327,7 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
       items: _bottomNavItems,
     );
   }
-
-  // Determina se mostrare il FAB basato sul ruolo e sull'indice della tab
-  bool _shouldShowFab(int index) {
-    // Mostra FAB solo quando si è nella tab "Offerte" (index 1)
-    // e per ruoli che possono pubblicare offerte (operatori e società)
-    if (index != 1) return false;
-
-    // FAB visibile solo per operatori e società nella tab Offerte
-    return widget.user.role == UserRole.operator ||
-        widget.user.role == UserRole.society;
-  }
+  
 
   @override
   Widget build(BuildContext context) {
@@ -348,16 +338,7 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
         children: _buildScreens(),
       ),
       bottomNavigationBar: _buildBottomNav(),
-      // FAB visibile solo per atleti ed operatori nella tab Offerte
-      floatingActionButton: _shouldShowFab(_selectedIndex) ? FloatingActionButton(
-        onPressed: () {
-          // Azione: pubblica nuova offerta
-          // TODO: Implementa showCreateOfferSheet
-        },
-        backgroundColor: primary,
-        elevation: 8,
-        child: const Icon(Icons.add, color: Colors.black),
-      ) : null,
+      
     );
   }
 
