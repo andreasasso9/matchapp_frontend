@@ -3,6 +3,7 @@ import 'theme.dart';
 import 'models/models.dart';
 import 'screens/screens.dart';
 import 'screens/athlete_role_screen.dart';
+import 'widgets/offer_card.dart';
 
 void main() {
   runApp(const MainApp());
@@ -23,6 +24,7 @@ class MainApp extends StatelessWidget {
         '/athlete_role': (context) => AthleteRoleScreen(
               user: ModalRoute.of(context)!.settings.arguments as UserModel,
             ),
+        '/offers': (context) => const OffersScreen(),
       },
     );
   }
@@ -660,6 +662,55 @@ class HomeScreen extends StatelessWidget {
 
 // --- Job Offers Screen ---
 
+/// Sample offer data for the offers screen
+final List<OfferModel> _sampleOffers = [
+  OfferModel(
+    id: '1',
+    teamName: 'Juventus',
+    teamLogoUrl: '',
+    sport: 'Calcio',
+    position: 'Midfielder',
+    description: 'Offerta per calciatore professionista',
+    location: 'Torino, Italia',
+    contractType: 'Full-time',
+    experienceLevel: 4,
+    matchScore: 85.5,
+    requiredCertifications: ['Certificazione medica'],
+    postedDate: DateTime.now().subtract(const Duration(days: 2)),
+    isEliteRole: true,
+  ),
+  OfferModel(
+    id: '2',
+    teamName: 'Inter',
+    teamLogoUrl: '',
+    sport: 'Calcio',
+    position: 'Defender',
+    description: 'Ricerca difensore centrale',
+    location: 'Milano, Italia',
+    contractType: 'Part-time',
+    experienceLevel: 3,
+    matchScore: 72.3,
+    requiredCertifications: [],
+    postedDate: DateTime.now().subtract(const Duration(days: 5)),
+    isEliteRole: false,
+  ),
+  OfferModel(
+    id: '3',
+    teamName: 'AC Milan',
+    teamLogoUrl: '',
+    sport: 'Calcio',
+    position: 'Forward',
+    description: 'Attaccante per attacco veloce',
+    location: 'Milano, Italia',
+    contractType: 'Full-time',
+    experienceLevel: 5,
+    matchScore: 91.2,
+    requiredCertifications: ['Certificazione GPS'],
+    postedDate: DateTime.now().subtract(const Duration(days: 1)),
+    isEliteRole: true,
+  ),
+];
+
 class OffersScreen extends StatelessWidget {
   const OffersScreen({super.key});
 
@@ -671,55 +722,25 @@ class OffersScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         title: const Text('Offerte di lavoro'),
       ),
-      body: GridView.builder(
-        padding: EdgeInsets.all(spacingSm),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: spacingLg,
-          mainAxisSpacing: spacingSection,
-          childAspectRatio: 0.85,
-        ),
-        itemCount: 6,
+      body: ListView.separated(
+        padding: EdgeInsets.all(spacingLg),
+        itemCount: _sampleOffers.length,
+        separatorBuilder: (context, index) => const SizedBox(height: spacingLg),
         itemBuilder: (context, index) {
-          final isDark = index % 2 == 1;
-          return productTile(
-            isDark: isDark,
-            child: Card(
-              color: isDark ? surfaceTile2 : canvas,
-              margin: EdgeInsets.zero,
-              clipBehavior: Clip.antiAlias,
-              child: Padding(
-                padding: EdgeInsets.all(spacingLg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      height: 100,
-                      width: double.infinity,
-                      color: isDark ? surfaceTile1 : surfaceTile2,
-                      margin: EdgeInsets.only(bottom: spacingLg),
-                    ),
-                    Text(
-                      'Offerta calcio',
-                      style: Theme.of(context).textTheme.titleMedium,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const Spacer(),
-                    Text(
-                      'Position: Midfielder',
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: spacingXs),
-                    buildSecondaryPill(
-                      onPressed: () {
-                        // TODO: View offer details
-                      },
-                      child: const Text('Visualizza'),
-                    ),
-                  ],
+          final offer = _sampleOffers[index];
+          return OfferCard(
+            offer: offer,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => OfferDetailScreen(
+                    offer: offer,
+                    isFavorite: false,
+                    onFavoriteToggle: () {},
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           );
         },
       ),

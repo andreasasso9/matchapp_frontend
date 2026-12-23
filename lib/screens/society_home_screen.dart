@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
 import '../screens/profile_screen.dart';
+import '../main.dart';
 
 // Schermata principale per le Società
 // Pubblica offerte, gestisce candidati e visualizza profili verificati
@@ -44,12 +45,7 @@ class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
         ),
       ),
       // Index 1: Offerte
-      Center(
-        child: Text(
-          'Offerte per società',
-          style: TextStyle(fontSize: 24, color: primary),
-        ),
-      ),
+      const OffersScreen(),
       // Index 2: Profilo
       ProfileScreen(user: user),
     ];
@@ -89,20 +85,6 @@ class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
               },
             );
           },
-        ),
-        // Pubblicazione rapida
-        buildPearlCapsule(
-          onPressed: () {
-            // TODO: Pubblica nuova offerta
-          },
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: const [
-              Icon(Icons.add, size: 16, color: inkMuted80),
-              SizedBox(width: 4),
-              Text('Pubblica', style: TextStyle(fontSize: 12, color: inkMuted80)),
-            ],
-          ),
         ),
         // Profilo
         Padding(
@@ -153,18 +135,11 @@ class _SocietyHomeScreenState extends State<SocietyHomeScreen> {
             const SizedBox(height: spacingMd),
             // Bottone chiudi
             Center(
-              child: buildPearlCapsule(
+              child: buildPrimaryPill(
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    Icon(Icons.close, size: 16, color: inkMuted80),
-                    SizedBox(width: 4),
-                    Text('Chiudi', style: TextStyle(fontSize: 12, color: inkMuted80)),
-                  ],
-                ),
+                child: const Text('Chiudi'),
               ),
             ),
           ],

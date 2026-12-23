@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
 import '../screens/profile_screen.dart';
+import '../main.dart';
 
 // Schermata principale per gli Atleti
 // Visualizza offerte compatibili e profilo atleta
@@ -44,12 +45,7 @@ class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
         ),
       ),
       // Index 1: Offerte
-      Center(
-        child: Text(
-          'Offerte per atleta',
-          style: TextStyle(fontSize: 24, color: primary),
-        ),
-      ),
+      const OffersScreen(),
       // Index 2: Profilo
       ProfileScreen(user: user),
     ];
@@ -58,51 +54,60 @@ class _AthleteHomeScreenState extends State<AthleteHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _buildAppBar(context),
+      appBar: AppBar(
+        backgroundColor: surfaceBlack,
+        foregroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        title: const Text('MatchApp'),
+        actions: [
+          // Notifiche con dropdown
+          IconButton(
+            icon: const Icon(Icons.notifications),
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                backgroundColor: surfaceBlack,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                ),
+                builder: (BuildContext context) {
+                  return _buildNotificationSheet(context);
+                },
+              );
+            },
+          ),
+          // Match Score badge per operatori
+          if (widget.user.isElite)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: spacingXs),
+              child: CircleAvatar(
+                radius: 16,
+                backgroundColor: Colors.amber,
+                child: Text(
+                  '${widget.user.matchScore!.toInt()}%',
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                ),
+              ),
+            ),
+          // Profilo
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: spacingXs),
+            child: CircleAvatar(
+              radius: 16,
+              backgroundColor: primary,
+              child: Text(
+                widget.user.name[0].toUpperCase(),
+                style: const TextStyle(color: Colors.white, fontSize: 14),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: IndexedStack(
         index: _selectedIndex,
         children: _buildScreens(widget.user),
       ),
       bottomNavigationBar: _buildBottomNav(),
-    );
-  }
-
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: surfaceBlack,
-      foregroundColor: Colors.white,
-      automaticallyImplyLeading: false,
-      title: const Text('MatchApp'),
-      actions: [
-        // Notifiche con dropdown
-        IconButton(
-          icon: const Icon(Icons.notifications),
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              backgroundColor: surfaceBlack,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              ),
-              builder: (BuildContext context) {
-                return _buildNotificationSheet(context);
-              },
-            );
-          },
-        ),
-        // Profilo
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: spacingXs),
-          child: CircleAvatar(
-            radius: 16,
-            backgroundColor: primary,
-            child: Text(
-              widget.user.name[0].toUpperCase(),
-              style: const TextStyle(color: Colors.white, fontSize: 14),
-            ),
-          ),
-        ),
-      ],
     );
   }
 

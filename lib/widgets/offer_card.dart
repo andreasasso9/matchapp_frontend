@@ -121,14 +121,12 @@ class OfferCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(
-                  child: Text(
-                    _getSportIcon(offer.sport),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
+                Text(
+                  _getSportIcon(offer.sport),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 

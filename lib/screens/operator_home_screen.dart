@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
 import '../screens/profile_screen.dart';
+import '../main.dart';
 
 // Schermata principale per gli Operatori
 // Visualizza offerte, Match Score e gestione profilo verificato
@@ -44,12 +45,7 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
         ),
       ),
       // Index 1: Offerte
-      Center(
-        child: Text(
-          'Offerte per operatore',
-          style: TextStyle(fontSize: 24, color: primary),
-        ),
-      ),
+      const OffersScreen(),
       // Index 2: Profilo
       ProfileScreen(user: user),
     ];
