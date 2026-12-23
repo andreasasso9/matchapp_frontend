@@ -1,5 +1,5 @@
 // Export index for screens
-export 'home_feed_screen.dart';
+export 'offers_screen.dart';
 export 'offer_detail_screen.dart';
 export 'search_screen.dart';
 export 'messages_screen.dart';

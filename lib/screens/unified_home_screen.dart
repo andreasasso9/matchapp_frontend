@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
 import '../screens/profile_screen.dart';
-import '../screens/home_feed_screen.dart';
+import 'offers_screen.dart';
 
 /// Schermata principale unificata che adatta l'interfaccia in base al ruolo
 class UnifiedHomeScreen extends StatefulWidget {
@@ -55,37 +55,129 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
   Widget _buildAthleteScreen(int index) {
     switch (index) {
       case 0:
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.people,
-                size: 80,
-                color: primary,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Benvenuto, ${widget.user.name}!',
-                style: TextStyle(fontSize: 20, color: primary),
-                textAlign: TextAlign.center,
-              ),
-              const Text(
-                'Puoi consultare le offerte di lavoro compatibili con il tuo profilo',
-                style: TextStyle(fontSize: 16, color: inkMuted80),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        );
+        return _buildAthleteHomeDashboard();
       case 1:
         // Per atleta, la tab Offerte mostra il feed
-        return HomeFeedScreen(user: widget.user, showBottomNav: false);
+        return OffersScreen(user: widget.user, showBottomNav: false);
       case 2:
         return ProfileScreen(user: widget.user);
       default:
         return const Center(child: Text('Schermata non disponibile'));
     }
+  }
+
+  // Dashboard per la schermata home dell'atleta
+  Widget _buildAthleteHomeDashboard() {
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 30,
+                backgroundColor: primary,
+                child: Text(
+                  widget.user.name[0].toUpperCase(),
+                  style: const TextStyle(color: Colors.white, fontSize: 24),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Ciao, ${widget.user.name}!',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  Text(
+                    widget.user.role.displayName,
+                    style: TextStyle(color: inkMuted80),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'Panoramica',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Text(
+                          '5',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text('Offerte ricevute', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Text(
+                          '88%',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text('Match Score medio', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Text(
+                          '12',
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            color: Colors.orange,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text('Visualizzazioni profilo', textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   // Costruzione schermate per operatore
@@ -117,7 +209,7 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
         );
       case 1:
         // Per operatore, la tab Offerte mostra HomeFeedScreen
-        return HomeFeedScreen(user: widget.user, showBottomNav: false);
+        return OffersScreen(user: widget.user, showBottomNav: false);
       case 2:
         return ProfileScreen(user: widget.user);
       default:
@@ -154,7 +246,7 @@ class _UnifiedHomeScreenState extends State<UnifiedHomeScreen> {
         );
       case 1:
         // Per società, la tab Offerte mostra HomeFeedScreen
-        return HomeFeedScreen(user: widget.user, showBottomNav: false);
+        return OffersScreen(user: widget.user, showBottomNav: false);
       case 2:
         return ProfileScreen(user: widget.user);
       default:

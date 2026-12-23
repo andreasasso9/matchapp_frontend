@@ -11,10 +11,6 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profilo'),
-        automaticallyImplyLeading: false,
-      ),
       body: ListView(
         padding: EdgeInsets.all(spacingLg),
         children: [

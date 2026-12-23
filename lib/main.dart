@@ -3,7 +3,6 @@ import 'theme.dart';
 import 'models/models.dart';
 import 'screens/athlete_role_screen.dart';
 import 'screens/unified_home_screen.dart';
-import 'widgets/offer_card.dart';
 
 void main() {
   runApp(const MainApp());
