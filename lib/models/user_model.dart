@@ -40,6 +40,7 @@ enum DominantHand {
 /// Model utente per MatchApp
 class UserModel {
   final String name;
+  final String surname;
   final String email;
   final String sport;
   final UserRole role;
@@ -50,9 +51,12 @@ class UserModel {
   final double? matchScore;
   final String? playerPosition;
   final DominantHand? dominantHand;
+  final double? weight;
+  final double? height;
 
   const UserModel({
     required this.name,
+    required this.surname,
     required this.email,
     required this.sport,
     required this.role,
@@ -63,11 +67,14 @@ class UserModel {
     this.matchScore,
     this.playerPosition,
     this.dominantHand,
+    this.weight,
+    this.height,
   });
 
   /// Crea una copia dell'utente aggiornando i campi specificati
   UserModel copyWith({
     String? name,
+    String? surname,
     String? email,
     String? sport,
     UserRole? role,
@@ -78,9 +85,12 @@ class UserModel {
     double? matchScore,
     String? playerPosition,
     DominantHand? dominantHand,
+    double? weight,
+    double? height,
   }) {
     return UserModel(
       name: name ?? this.name,
+      surname: surname ?? this.surname,
       email: email ?? this.email,
       sport: sport ?? this.sport,
       role: role ?? this.role,
@@ -91,6 +101,8 @@ class UserModel {
       matchScore: matchScore ?? this.matchScore,
       playerPosition: playerPosition ?? this.playerPosition,
       dominantHand: dominantHand ?? this.dominantHand,
+      weight: weight ?? this.weight,
+      height: height ?? this.height,
     );
   }
 
@@ -105,6 +117,7 @@ class UserModel {
         : UserRole.operator;
     return UserModel(
       name: json['name'] as String,
+      surname: json['surname'] as String? ?? '',
       email: json['email'] as String,
       sport: json['sport'] as String,
       role: role,
@@ -124,6 +137,8 @@ class UserModel {
               orElse: () => DominantHand.right,
             )
           : null,
+      weight: json['weight'] != null ? double.parse(json['weight'].toString()) : null,
+      height: json['height'] != null ? double.parse(json['height'].toString()) : null,
     );
   }
 
@@ -131,6 +146,7 @@ class UserModel {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
+      'surname': surname,
       'email': email,
       'sport': sport,
       'role': role.displayName,
@@ -141,6 +157,8 @@ class UserModel {
       'matchScore': matchScore,
       'playerPosition': playerPosition,
       'dominantHand': dominantHand?.displayName,
+      'weight': weight?.toString(),
+      'height': height?.toString(),
     };
   }
 }

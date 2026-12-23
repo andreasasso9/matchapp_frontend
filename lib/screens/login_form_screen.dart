@@ -102,7 +102,8 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
                 }
                 
                 final user = UserModel(
-                  name: 'Mario Rossi',
+                  name: 'Mario',
+                  surname: 'Rossi',
                   email: emailController.text,
                   sport: 'Calcio',
                   role: UserRole.values.firstWhere(
