@@ -6,6 +6,7 @@ import '../models/offer_model.dart';
 import '../models/user_model.dart';
 import '../theme.dart';
 import '../widgets/offer_card.dart';
+import '../widgets/create_offer_dialog.dart';
 import 'screens.dart';
 
 /// Schermata principale con feed delle offerte di lavoro
@@ -13,8 +14,9 @@ import 'screens.dart';
 /// Navigazione: Bottom Navigation (AirBnB pattern)
 class HomeFeedScreen extends StatefulWidget {
   final UserModel user;
-  
-  const HomeFeedScreen({super.key, required this.user});
+  final bool showBottomNav;
+
+  const HomeFeedScreen({super.key, required this.user, this.showBottomNav = true});
 
   @override
   State<HomeFeedScreen> createState() => _HomeFeedScreenState();
@@ -91,23 +93,40 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       // App Bar con logo e icone
-      appBar: _buildAppBar(context),
+      //appBar: _buildAppBar(context),
       
       // Body cambia in base alla selezione
       body: _buildCurrentTab(),
       
       // Bottom Navigation
-      bottomNavigationBar: _buildBottomNav(),
+      bottomNavigationBar: widget.showBottomNav ? _buildBottomNav() : null,
       
-      // Floating Action Button
-      floatingActionButton: _selectedIndex == 1 && widget.user.role == UserRole.operator ? FloatingActionButton(
-        onPressed: () {
-          // TODO: Apri creazione offerta
-        },
-        backgroundColor: primary,
-        child: const Icon(Icons.add, color: Colors.white),
-      ) : null,
+      // Floating Action Button - solo per la tab "Offerte" (index 1)
+      floatingActionButton: _selectedIndex == 1 ? FloatingActionButton(
+              onPressed: () async {
+                final newOffer = await showCreateOfferSheet(context);
+                if (newOffer != null) {
+                  setState(() {
+                    _offers.insert(0, newOffer);
+                  });
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Offerta pubblicata con successo!'),
+                        backgroundColor: primary,
+                      ),
+                    );
+                  }
+                }
+              },
+              backgroundColor: primary,
+              elevation: 8,
+              child: const Icon(Icons.add, color: Colors.black),
+            ) : null,
+          
     );
   }
 

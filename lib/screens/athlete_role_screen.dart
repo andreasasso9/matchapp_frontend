@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
-import 'athlete_home_screen.dart';
+
+import 'unified_home_screen.dart';
 
 class AthleteRoleScreen extends StatefulWidget {
   final UserModel? user;
@@ -156,7 +157,7 @@ class _AthleteRoleScreenState extends State<AthleteRoleScreen> {
                       );
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
-                          builder: (_) => AthleteHomeScreen(user: updatedUser),
+                          builder: (_) => UnifiedHomeScreen(user: updatedUser),
                         ),
                       );
                     }

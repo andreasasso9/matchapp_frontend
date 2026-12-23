@@ -3,6 +3,7 @@ import 'theme.dart';
 import 'models/models.dart';
 import 'screens/screens.dart';
 import 'screens/athlete_role_screen.dart';
+import 'screens/unified_home_screen.dart';
 import 'widgets/offer_card.dart';
 
 void main() {
@@ -24,7 +25,6 @@ class MainApp extends StatelessWidget {
         '/athlete_role': (context) => AthleteRoleScreen(
               user: ModalRoute.of(context)!.settings.arguments as UserModel,
             ),
-        '/offers': (context) => const OffersScreen(),
       },
     );
   }
@@ -312,14 +312,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
   }
   
   Widget _getScreenForRole(UserRole role, {required UserModel user}) {
-    switch (role) {
-      case UserRole.athlete:
-        return AthleteHomeScreen(user: user);
-      case UserRole.operator:
-        return OperatorHomeScreen(user: user);
-      case UserRole.society:
-        return SocietyHomeScreen(user: user);
-    }
+    return UnifiedHomeScreen(user: user);
   }
 }
 
@@ -621,14 +614,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }
 
   Widget _getScreenForRole(UserRole role, {required UserModel user}) {
-    switch (role) {
-      case UserRole.athlete:
-        return AthleteHomeScreen(user: user);
-      case UserRole.operator:
-        return OperatorHomeScreen(user: user);
-      case UserRole.society:
-        return SocietyHomeScreen(user: user);
-    }
+    return UnifiedHomeScreen(user: user);
   }
 }
 
@@ -643,107 +629,5 @@ extension RegistrationRoleExtension on RegistrationRole {
       case RegistrationRole.society:
         return UserRole.society;
     }
-  }
-}
-
-// --- Home Screen Feed (Main Feed Screen) ---
-
-/// Schermata principale con feed interattivo - Utilizza HomeFeedScreen da screens/home_feed_screen.dart
-@Deprecated('Usa HomeFeedScreen invece di questa classe')
-class HomeScreen extends StatelessWidget {
-  final UserModel user;
-  const HomeScreen({super.key, required this.user});
-
-  @override
-  Widget build(BuildContext context) {
-    return HomeFeedScreen(user: user);
-  }
-}
-
-// --- Job Offers Screen ---
-
-/// Sample offer data for the offers screen
-final List<OfferModel> _sampleOffers = [
-  OfferModel(
-    id: '1',
-    teamName: 'Juventus',
-    teamLogoUrl: '',
-    sport: 'Calcio',
-    position: 'Midfielder',
-    description: 'Offerta per calciatore professionista',
-    location: 'Torino, Italia',
-    contractType: 'Full-time',
-    experienceLevel: 4,
-    matchScore: 85.5,
-    requiredCertifications: ['Certificazione medica'],
-    postedDate: DateTime.now().subtract(const Duration(days: 2)),
-    isEliteRole: true,
-  ),
-  OfferModel(
-    id: '2',
-    teamName: 'Inter',
-    teamLogoUrl: '',
-    sport: 'Calcio',
-    position: 'Defender',
-    description: 'Ricerca difensore centrale',
-    location: 'Milano, Italia',
-    contractType: 'Part-time',
-    experienceLevel: 3,
-    matchScore: 72.3,
-    requiredCertifications: [],
-    postedDate: DateTime.now().subtract(const Duration(days: 5)),
-    isEliteRole: false,
-  ),
-  OfferModel(
-    id: '3',
-    teamName: 'AC Milan',
-    teamLogoUrl: '',
-    sport: 'Calcio',
-    position: 'Forward',
-    description: 'Attaccante per attacco veloce',
-    location: 'Milano, Italia',
-    contractType: 'Full-time',
-    experienceLevel: 5,
-    matchScore: 91.2,
-    requiredCertifications: ['Certificazione GPS'],
-    postedDate: DateTime.now().subtract(const Duration(days: 1)),
-    isEliteRole: true,
-  ),
-];
-
-class OffersScreen extends StatelessWidget {
-  const OffersScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: surfaceBlack,
-        foregroundColor: Colors.white,
-        title: const Text('Offerte di lavoro'),
-      ),
-      body: ListView.separated(
-        padding: EdgeInsets.all(spacingLg),
-        itemCount: _sampleOffers.length,
-        separatorBuilder: (context, index) => const SizedBox(height: spacingLg),
-        itemBuilder: (context, index) {
-          final offer = _sampleOffers[index];
-          return OfferCard(
-            offer: offer,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => OfferDetailScreen(
-                    offer: offer,
-                    isFavorite: false,
-                    onFavoriteToggle: () {},
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
   }
 }
